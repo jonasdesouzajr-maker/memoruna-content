@@ -1,0 +1,12 @@
+# Signing material and local build files
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+.env
+.env.*
+catalog.json.tmp
+node_modules/
+.DS_Store
+Thumbs.db

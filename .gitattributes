@@ -1,0 +1,7 @@
+# Preserve the exact bytes signed and hashed by the publisher.
+catalog.json -text
+packs/*.json -text
+*.webp binary
+*.mjs text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
