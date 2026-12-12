@@ -72,6 +72,12 @@ const current = catalog(read('catalog.json', 256_000));
 const base = process.env.BASE_COMMIT;
 if (base && !/^0+$/.test(base)) {
   assert(/^[a-f0-9]{40}$/.test(base), 'Expected a full base commit hash');
+  // Older clients can request a path long after the latest catalog stops listing it.
+  // Treat renames as delete + add so a moved file cannot slip through this check.
+  const changed = execFileSync('git', [
+    'diff', '--name-only', '--no-renames', '--diff-filter=MDT', base, '--', 'packs/*.json'
+  ], { encoding: 'utf8' }).trim();
+  assert(!changed, 'Published packs are immutable. Restore ' + changed);
   const before = catalog(execFileSync('git', ['show', base + ':catalog.json']));
   assert(current.revision >= before.revision, 'Catalog revision went backwards');
   if (current.revision === before.revision) assert.deepEqual(current, before);

@@ -26,8 +26,11 @@ Run from the repository root with Node.js 22 or later. No dependencies, service 
 
 ```sh
 node scripts/verify.mjs
+node --test scripts/verify.test.mjs
 ```
 
-The verifier checks the P-256 signature, metadata, pack bytes, image headers and board references. Pull requests and main branch pushes also compare revisions with the previous catalog. The Android reader performs the final image decoding and dimension checks.
+The verifier checks the P-256 signature, metadata, pack bytes, image headers and board references. The Android reader performs the final image decoding and dimension checks.
+
+Pull requests and pushes to `main` also compare revisions with the previous catalog. The checks reject changes, renames or deletions of published pack files, even for packs that have left the catalog. A player with a saved catalog may still need that exact file.
 
 Keep published files available at their original paths. For changed artwork or boards, create a new pack revision, regenerate the signed catalog off GitHub and verify both files together. Test the new pack and a previously installed pack in the app. Never commit a signing key.
